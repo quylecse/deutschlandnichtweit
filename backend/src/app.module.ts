@@ -9,6 +9,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { UserModule } from './user/user.module.js';
 import { MailService } from './mail/mail.service.js';
 import { CommunityModule } from './community/community.module.js';
+import { CtestModule } from './ctest/ctest.module.js';
 
 @Module({
   imports: [
@@ -21,8 +22,9 @@ import { CommunityModule } from './community/community.module.js';
     AuthModule,
     UserModule,
     CommunityModule,
+    CtestModule,
   ],
   controllers: [AppController],
   providers: [AppService, MailService],
 })
-export class AppModule { }
+export class AppModule {}

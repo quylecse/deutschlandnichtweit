@@ -161,6 +161,15 @@ export default function LandingPageClient({ schools }: Props) {
 
           <div className="flex items-center gap-3 sm:gap-4">
             <Link
+              href="/ctest"
+              rel="nofollow"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider border border-[#111111] bg-[#EFECE6] text-[#111111] hover:bg-[#111111] hover:text-[#F6F5F0] transition-all"
+            >
+              <BookOpen className="w-3 h-3" />
+              <span>Luyện C-Test</span>
+            </Link>
+
+            <Link
               href="/community"
               className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider border border-[#111111] bg-[#111111] text-[#F6F5F0] hover:bg-transparent hover:text-[#111111] transition-all group"
             >
@@ -221,6 +230,27 @@ export default function LandingPageClient({ schools }: Props) {
               <p className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-[17px] text-[#3D3C38] max-w-xl leading-relaxed animate-reveal-delay-2">
                 Tra cứu lịch thi Aufnahmetest, cổng nộp hồ sơ, lệ phí và đề mẫu từ các trường Dự bị Đại học công lập trên toàn nước Đức.
               </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3 animate-reveal-delay-2">
+                <Link
+                  href="/ctest"
+                  rel="nofollow"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#111111] text-[#F6F5F0] text-xs font-mono uppercase tracking-wider hover:bg-[#2B2B2B] transition-colors"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Luyện thi C-Test</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+
+                {!isAuthenticated && !user && (
+                  <Link
+                    href="/auth/register"
+                    className="inline-flex items-center gap-2 px-5 py-3 border border-[#111111] bg-[#F6F5F0] text-[#111111] text-xs font-mono uppercase tracking-wider hover:bg-[#EFECE6] transition-colors"
+                  >
+                    <span>Đăng ký thành viên</span>
+                  </Link>
+                )}
+              </div>
             </div>
 
             {/* Interactive Course Compass inside Hero */}

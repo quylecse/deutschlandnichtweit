@@ -36,4 +36,7 @@ coverage/
 **/supabase/.temp/
 **/supabase/.branches/
 
+# Raw C-Test dataset (imported directly into Supabase, never commit to git)
+mzl-quiz-data/
+
 
