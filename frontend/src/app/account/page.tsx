@@ -66,6 +66,13 @@ export default function AccountPage() {
           </Link>
           <div className="flex items-center gap-4">
             <Link
+              href="/ctest"
+              rel="nofollow"
+              className="text-[#111111] font-medium hover:opacity-60 uppercase tracking-wider"
+            >
+              Luyện C-Test
+            </Link>
+            <Link
               href="/studienkollegs"
               className="text-[#6E6D68] hover:text-[#111111] uppercase tracking-wider hidden sm:inline"
             >

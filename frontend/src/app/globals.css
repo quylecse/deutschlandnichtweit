@@ -84,3 +84,10 @@ body {
 .animate-slow-zoom {
   animation: slowZoom 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Chống in ấn / lưu PDF trực tiếp từ trình duyệt cho nội dung đề thi C-Test */
+@media print {
+  .ctest-protected {
+    display: none !important;
+  }
+}
