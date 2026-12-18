@@ -10,6 +10,7 @@ import {
 } from '../../lib/studienkollegs';
 import SemesterDateDisplay from '../../components/SemesterDateDisplay';
 import SiteFooter from '../../components/SiteFooter';
+import RequireAuth from '../../components/auth/RequireAuth';
 import { getCityImage } from '../../lib/schoolImages';
 import {
   StructuredSentenceList,
@@ -404,27 +405,29 @@ function DetailFallback() {
 
 export default function StudienkollegDetailPage({ params }: PageProps) {
   return (
-    <div className="min-h-screen bg-[#F6F5F0] text-[#111111] flex flex-col justify-between">
-      <div>
-        <header className="border-b border-[#111111] px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4 flex items-center justify-between text-xs">
-          <Link href="/" className="font-semibold tracking-[0.12em] uppercase hover:opacity-60 truncate max-w-[200px] sm:max-w-none">
-            Deutschland.Nicht.Weit
-          </Link>
+    <RequireAuth title="Chi tiết Studienkolleg">
+      <div className="min-h-screen bg-[#F6F5F0] text-[#111111] flex flex-col justify-between">
+        <div>
+          <header className="border-b border-[#111111] px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4 flex items-center justify-between text-xs">
+            <Link href="/" className="font-semibold tracking-[0.12em] uppercase hover:opacity-60 truncate max-w-[200px] sm:max-w-none">
+              Deutschland.Nicht.Weit
+            </Link>
 
-          <Link
-            href="/studienkollegs"
-            className="text-[#111111] hover:opacity-60 uppercase tracking-wider text-[11px] sm:text-xs"
-          >
-            ← Bảng tra cứu
-          </Link>
-        </header>
+            <Link
+              href="/studienkollegs"
+              className="text-[#111111] hover:opacity-60 uppercase tracking-wider text-[11px] sm:text-xs"
+            >
+              ← Bảng tra cứu
+            </Link>
+          </header>
 
-        <Suspense fallback={<DetailFallback />}>
-          <SchoolDetailContent params={params} />
-        </Suspense>
+          <Suspense fallback={<DetailFallback />}>
+            <SchoolDetailContent params={params} />
+          </Suspense>
+        </div>
+
+        <SiteFooter />
       </div>
-
-      <SiteFooter />
-    </div>
+    </RequireAuth>
   );
 }

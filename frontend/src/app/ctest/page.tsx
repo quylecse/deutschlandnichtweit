@@ -119,6 +119,12 @@ export default function CtestHubPage() {
 
             <div className="flex items-center gap-4">
               <Link
+                href="/dsh"
+                className="text-[#6E6D68] hover:text-[#111111] uppercase tracking-wider hidden sm:inline"
+              >
+                DSH / TestDaF
+              </Link>
+              <Link
                 href="/studienkollegs"
                 className="text-[#6E6D68] hover:text-[#111111] uppercase tracking-wider hidden sm:inline"
               >
