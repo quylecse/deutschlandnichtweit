@@ -229,3 +229,4 @@ export default function CommunityTeaser() {
     </section>
   );
 }
+

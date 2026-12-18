@@ -10,6 +10,7 @@ import { UserModule } from './user/user.module.js';
 import { MailService } from './mail/mail.service.js';
 import { CommunityModule } from './community/community.module.js';
 import { CtestModule } from './ctest/ctest.module.js';
+import { DshModule } from './dsh/dsh.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { CtestModule } from './ctest/ctest.module.js';
     UserModule,
     CommunityModule,
     CtestModule,
+    DshModule,
   ],
   controllers: [AppController],
   providers: [AppService, MailService],

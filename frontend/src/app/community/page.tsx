@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Loader2, MessageSquarePlus, Sparkles } from 'lucide-react';
 import SiteFooter from '../components/SiteFooter';
+import RequireAuth from '../components/auth/RequireAuth';
 import TopicTabs from '../components/community/TopicTabs';
 import CreatePostWidget from '../components/community/CreatePostWidget';
 import PostCard from '../components/community/PostCard';
@@ -148,7 +149,8 @@ export default function CommunityPage() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   return (
-    <div className="min-h-screen bg-[#F6F5F0] text-[#111111] flex flex-col justify-between">
+    <RequireAuth title="Hỏi đáp & Cộng đồng">
+      <div className="min-h-screen bg-[#F6F5F0] text-[#111111] flex flex-col justify-between">
       <div>
         {/* Editorial Top Navigation */}
         <header className="border-b border-[#111111] px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-between text-xs">
@@ -204,5 +206,6 @@ export default function CommunityPage() {
 
       <SiteFooter />
     </div>
+    </RequireAuth>
   );
 }
